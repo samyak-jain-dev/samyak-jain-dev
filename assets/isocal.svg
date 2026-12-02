@@ -4,7 +4,7 @@
 <text x="24" y="34" font-size="16" font-weight="700" fill="#e9dfe1">samyak-jain-dev — contributions, last year</text>
 <text x="24" y="62" font-size="26" font-weight="700" fill="#d63d58">92</text>
 <text x="94" y="62" font-size="11" fill="#9a8589">commits, PRs, issues &amp; reviews</text>
-<text x="751" y="34" text-anchor="end" font-size="11" fill="#9a8589">current streak 0d · longest 7d · busiest day 14</text>
+<text x="751" y="34" text-anchor="end" font-size="11" fill="#9a8589">current streak 2d · longest 7d · busiest day 14</text>
 <polygon points="108.9,124.0 751.4,495.0 666.6,544.0 24.0,173.0" fill="#2a1318" fill-opacity="0.55"/>
 <polygon points="329.0,313.0 339.2,318.9 339.2,325.9 329.0,320.0" fill="#310e16" fill-opacity="1"/>
 <polygon points="349.4,313.0 339.2,318.9 339.2,325.9 349.4,320.0" fill="#43131e" fill-opacity="1"/>
@@ -21,15 +21,12 @@
 <polygon points="523.0,404.0 533.2,409.9 533.2,437.9 523.0,432.0" fill="#6a1b29" fill-opacity="1"/>
 <polygon points="543.4,404.0 533.2,409.9 533.2,437.9 543.4,432.0" fill="#912538" fill-opacity="1"/>
 <polygon points="533.2,398.1 543.4,404.0 533.2,409.9 523.0,404.0" fill="#c2324b" fill-opacity="1"/>
-<polygon points="595.8,425.0 606.0,430.9 606.0,437.9 595.8,432.0" fill="#310e16" fill-opacity="1"/>
-<polygon points="616.1,425.0 606.0,430.9 606.0,437.9 616.1,432.0" fill="#43131e" fill-opacity="1"/>
-<polygon points="606.0,419.1 616.1,425.0 606.0,430.9 595.8,425.0" fill="#5a1a28" fill-opacity="1"/>
 <polygon points="510.9,423.0 521.1,428.9 521.1,444.9 510.9,439.0" fill="#4d131e" fill-opacity="1"/>
 <polygon points="531.3,423.0 521.1,428.9 521.1,444.9 531.3,439.0" fill="#691b2a" fill-opacity="1"/>
 <polygon points="521.1,417.1 531.3,423.0 521.1,428.9 510.9,423.0" fill="#8c2438" fill-opacity="1"/>
-<polygon points="559.4,429.0 569.6,434.9 569.6,444.9 559.4,439.0" fill="#310e16" fill-opacity="1"/>
-<polygon points="579.8,429.0 569.6,434.9 569.6,444.9 579.8,439.0" fill="#43131e" fill-opacity="1"/>
-<polygon points="569.6,423.1 579.8,429.0 569.6,434.9 559.4,429.0" fill="#5a1a28" fill-opacity="1"/>
+<polygon points="559.4,432.0 569.6,437.9 569.6,444.9 559.4,439.0" fill="#310e16" fill-opacity="1"/>
+<polygon points="579.8,432.0 569.6,437.9 569.6,444.9 579.8,439.0" fill="#43131e" fill-opacity="1"/>
+<polygon points="569.6,426.1 579.8,432.0 569.6,437.9 559.4,432.0" fill="#5a1a28" fill-opacity="1"/>
 <polygon points="583.6,423.0 593.8,428.9 593.8,444.9 583.6,439.0" fill="#4d131e" fill-opacity="1"/>
 <polygon points="604.0,423.0 593.8,428.9 593.8,444.9 604.0,439.0" fill="#691b2a" fill-opacity="1"/>
 <polygon points="593.8,417.1 604.0,423.0 593.8,428.9 583.6,423.0" fill="#8c2438" fill-opacity="1"/>
@@ -90,6 +87,12 @@
 <polygon points="680.6,493.0 690.8,498.9 690.8,514.9 680.6,509.0" fill="#4d131e" fill-opacity="1"/>
 <polygon points="701.0,493.0 690.8,498.9 690.8,514.9 701.0,509.0" fill="#691b2a" fill-opacity="1"/>
 <polygon points="690.8,487.1 701.0,493.0 690.8,498.9 680.6,493.0" fill="#8c2438" fill-opacity="1"/>
+<polygon points="704.9,502.0 715.1,507.9 715.1,514.9 704.9,509.0" fill="#310e16" fill-opacity="1"/>
+<polygon points="725.3,502.0 715.1,507.9 715.1,514.9 725.3,509.0" fill="#43131e" fill-opacity="1"/>
+<polygon points="715.1,496.1 725.3,502.0 715.1,507.9 704.9,502.0" fill="#5a1a28" fill-opacity="1"/>
+<polygon points="692.8,509.0 702.9,514.9 702.9,521.9 692.8,516.0" fill="#310e16" fill-opacity="1"/>
+<polygon points="713.1,509.0 702.9,514.9 702.9,521.9 713.1,516.0" fill="#43131e" fill-opacity="1"/>
+<polygon points="702.9,503.1 713.1,509.0 702.9,514.9 692.8,509.0" fill="#5a1a28" fill-opacity="1"/>
 <polygon points="656.4,492.0 666.6,497.9 666.6,528.9 656.4,523.0" fill="#6a1b29" fill-opacity="1"/>
 <polygon points="676.8,492.0 666.6,497.9 666.6,528.9 676.8,523.0" fill="#912538" fill-opacity="1"/>
 <polygon points="666.6,486.1 676.8,492.0 666.6,497.9 656.4,492.0" fill="#c2324b" fill-opacity="1"/>
