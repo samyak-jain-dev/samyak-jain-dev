@@ -17,7 +17,7 @@ def _req(url, data=None):
     if data is not None:
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
+    with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as resp:
         return json.load(resp)
 
 
@@ -41,6 +41,25 @@ def repos():
         if len(batch) < 100:
             return out
         page += 1
+
+
+def pr_stats():
+    """-> (merged_total, merged_external, external_repo_count)"""
+    try:
+        all_merged = rest(f"/search/issues?q=is:pr+author:{USER}+is:merged&per_page=1")
+        ext = rest(f"/search/issues?q=is:pr+author:{USER}+is:merged+-user:{USER}&per_page=100")
+        ext_repos = {
+            item.get("repository_url", "")
+            for item in ext.get("items", [])
+            if item.get("repository_url")
+        }
+        return (
+            all_merged.get("total_count", 0),
+            ext.get("total_count", 0),
+            len(ext_repos),
+        )
+    except Exception:
+        return 0, 0, 0
 
 
 def calendar():

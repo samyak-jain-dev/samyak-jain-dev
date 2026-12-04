@@ -43,7 +43,7 @@ def build(total, weeks, stats):
            f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
            f'<g font-family="{FONT}">',
            f'<text x="{pad}" y="34" font-size="16" font-weight="700" fill="{TEXT}">'
-           f'{esc(ghapi.USER)} — contributions, last year</text>',
+           f'{esc(ghapi.USER)} · contributions, last year</text>',
            f'<text x="{pad}" y="62" font-size="26" font-weight="700" fill="{ACCENT}">{total}</text>',
            f'<text x="{pad+70}" y="62" font-size="11" fill="{MUTED}">commits, PRs, issues &amp; reviews</text>',
            f'<text x="{width-pad}" y="34" text-anchor="end" font-size="11" fill="{MUTED}">'

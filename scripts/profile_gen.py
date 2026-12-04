@@ -1,4 +1,4 @@
-"""Generates header, stats card, skill radar and language radar as SVGs in assets/."""
+"""Generates header, stats card, and language radar as SVGs in assets/."""
 import json
 import math
 import sys
@@ -20,8 +20,8 @@ def wrap(w, h, body, title, bg=True):
 
 
 def header_svg(name, tagline):
-    """Animated name: letters drop in one by one, then ripple forever.
-    Pure SVG + CSS (no scripts), so it animates inside a GitHub README."""
+    """Animated name: letters drop in one by one, then ripple.
+    Pure SVG + CSS (no scripts), so it renders inside a GitHub README."""
     w, h = 800, 132
     letters = [c for c in name]
     n = len(letters)
@@ -81,11 +81,11 @@ def header_svg(name, tagline):
 
 
 def stats_svg(items):
-    w, h = 560, 190
-    body = (f'<text x="24" y="36" font-size="15" font-weight="700" '
-            f'fill="{TEXT}">{esc(ghapi.USER)} — stats</text>')
+    w, h = 580, 196
+    body = (f'<text x="24" y="34" font-size="15" font-weight="700" '
+            f'fill="{TEXT}">{esc(ghapi.USER)} · stats</text>')
     for i, (val, label) in enumerate(items):
-        cx, cy = 100 + (i % 3) * 180, 92 + (i // 3) * 66
+        cx, cy = 104 + (i % 3) * 186, 92 + (i // 3) * 68
         body += (f'<text x="{cx}" y="{cy}" text-anchor="middle" font-size="26" '
                  f'font-weight="700" fill="{ACCENT}">{esc(val)}</text>'
                  f'<text x="{cx}" y="{cy+20}" text-anchor="middle" font-size="12" '
@@ -93,20 +93,23 @@ def stats_svg(items):
     return wrap(w, h, body, "stats")
 
 
-def radar_svg(title, axes):
-    """axes: list of (label, value 0..1). Falls back to bars under 3 axes."""
-    w = h = 380
-    cx = cy = w / 2
-    R = 110
-    body = (f'<text x="{cx}" y="30" text-anchor="middle" font-size="14" '
+def radar_svg(title, axes, subtitle=""):
+    """axes: list of (label, value 0..1). Widened canvas prevents label clipping."""
+    w, h = 540, 380
+    cx, cy = w / 2, 196
+    R = 104
+    body = (f'<text x="{cx}" y="32" text-anchor="middle" font-size="15" '
             f'font-weight="700" fill="{TEXT}">{esc(title)}</text>')
+    if subtitle:
+        body += (f'<text x="{cx}" y="{h - 16}" text-anchor="middle" font-size="11" '
+                 f'fill="{MUTED}">{esc(subtitle)}</text>')
     n = len(axes)
     if n < 3:
         for i, (label, v) in enumerate(axes):
             y = 110 + i * 60
             body += (f'<text x="40" y="{y}" font-size="12" fill="{TEXT}">{esc(label)}</text>'
-                     f'<rect x="40" y="{y+8}" width="300" height="8" rx="4" fill="{RAMP[0]}"/>'
-                     f'<rect x="40" y="{y+8}" width="{300*v:.0f}" height="8" rx="4" fill="{ACCENT}"/>')
+                     f'<rect x="40" y="{y+8}" width="460" height="8" rx="4" fill="{RAMP[0]}"/>'
+                     f'<rect x="40" y="{y+8}" width="{460*v:.0f}" height="8" rx="4" fill="{ACCENT}"/>')
         return wrap(w, h, body, title)
 
     def pt(i, r):
@@ -119,12 +122,12 @@ def radar_svg(title, axes):
     for i, (label, v) in enumerate(axes):
         x, y = pt(i, R)
         body += f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{BORDER}"/>'
-        lx, ly = pt(i, R + 22)
+        lx, ly = pt(i, R + 24)
         cosv = math.cos(-math.pi / 2 + 2 * math.pi * i / n)
-        anchor = "middle" if abs(cosv) < 0.3 else ("start" if cosv > 0 else "end")
+        anchor = "middle" if abs(cosv) < 0.25 else ("start" if cosv > 0 else "end")
         body += (f'<text x="{lx:.1f}" y="{ly+4:.1f}" text-anchor="{anchor}" '
-                 f'font-size="11" fill="{TEXT}">{esc(label)}</text>')
-    pts = [pt(i, R * max(v, 0.04)) for i, (_, v) in enumerate(axes)]
+                 f'font-size="12" fill="{TEXT}">{esc(label)}</text>')
+    pts = [pt(i, R * max(v, 0.08)) for i, (_, v) in enumerate(axes)]
     poly = " ".join("%.1f,%.1f" % p for p in pts)
     body += (f'<polygon points="{poly}" fill="{ACCENT}" fill-opacity=".25" '
              f'stroke="{ACCENT}" stroke-width="2"/>')
@@ -133,46 +136,66 @@ def radar_svg(title, axes):
     return wrap(w, h, body, title)
 
 
+def fmt_pct(part, total):
+    pct = (part / total) * 100 if total else 0
+    if pct < 1:
+        return "<1%"
+    return f"{pct:.1f}%" if pct < 10 else f"{pct:.0f}%"
+
+
 def main():
     cfg = json.loads((ROOT / "config.json").read_text())
     out = ROOT / "assets"
     out.mkdir(exist_ok=True)
 
-    user = ghapi.rest(f"/users/{ghapi.USER}")
-    own = [r for r in ghapi.repos() if not r["fork"]]
+    own = [r for r in ghapi.repos() if not r["fork"] and not r.get("archived")]
     total, weeks = ghapi.calendar()
-    cur, _, _ = ghapi.streaks(weeks)
+    _, longest, _ = ghapi.streaks(weeks)
+    merged_prs, external_prs, oss_repos = ghapi.pr_stats()
 
     stats = [
-        (user["public_repos"], "Public repos"),
-        (user["followers"], "Followers"),
-        (sum(r["stargazers_count"] for r in own), "Total stars"),
-        (sum(r["forks_count"] for r in own), "Total forks"),
-        (total, "Contributions"),
-        (f"{cur}d", "Current streak"),
+        (total, "Contributions (1y)"),
+        (merged_prs, "Merged PRs"),
+        (external_prs, "External OSS PRs"),
+        (oss_repos, "External repos"),
+        (len(own), "Original repos"),
+        (f"{longest}d", "Longest streak"),
     ]
     (out / "header.svg").write_text(header_svg(cfg["name"], cfg.get("tagline", "")))
     (out / "stats.svg").write_text(stats_svg(stats))
 
-    skills = [(k, min(max(v, 0), 10) / 10) for k, v in cfg["skills"].items()]
-    (out / "skill-radar.svg").write_text(radar_svg("Skill Radar", skills))
-
+    excluded_langs = set(cfg.get("exclude_languages", []))
+    excluded_repos = set(cfg.get("exclude_repos", []))
     langs = {}
     for r in own:
-        if ghapi.TOKEN:
-            try:
-                for k, v in ghapi.rest(r["languages_url"]).items():
+        if r.get("name") in excluded_repos:
+            continue
+        try:
+            for k, v in ghapi.rest(r["languages_url"]).items():
+                if k not in excluded_langs:
                     langs[k] = langs.get(k, 0) + v
-                continue
-            except Exception:
-                pass
-        if r.get("language"):
-            langs[r["language"]] = langs.get(r["language"], 0) + max(r.get("size", 1), 1) * 1024
-    top = sorted(langs.items(), key=lambda kv: -kv[1])[: cfg.get("languages_top", 6)]
+            continue
+        except Exception:
+            pass
+        lang = r.get("language")
+        if lang and lang not in excluded_langs:
+            langs[lang] = langs.get(lang, 0) + max(r.get("size", 1), 1) * 1024
+
+    top = sorted(langs.items(), key=lambda kv: -kv[1])[: cfg.get("languages_top", 5)]
     if top:
-        biggest = top[0][1]
-        axes = [(f"{k} ({v})", v / biggest) for k, v in top]
-        (out / "language-radar.svg").write_text(radar_svg("Language Radar", axes))
+        total_bytes = sum(v for _, v in top)
+        biggest_log = math.log10(top[0][1] + 1)
+        axes = [
+            (f"{k} ({fmt_pct(v, total_bytes)})", math.log10(v + 1) / biggest_log)
+            for k, v in top
+        ]
+        (out / "language-radar.svg").write_text(
+            radar_svg(
+                "Language Breakdown",
+                axes,
+                subtitle="log-scaled by bytes across public non-fork repos",
+            )
+        )
     print("wrote", sorted(p.name for p in out.glob("*.svg")))
 
 

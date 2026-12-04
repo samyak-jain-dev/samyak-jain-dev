@@ -1,12 +1,14 @@
 {
   "name": "Samyak Jain",
-  "tagline": "first-year CS student · OSS (Sugar Labs, IoTDB) · Python, TS & LLMs",
-  "languages_top": 6,
-  "skills": {
-    "Python": 7,
-    "JavaScript": 6,
-    "TypeScript": 5,
-    "HTML/CSS": 7,
-    "Git": 6
-  }
+  "tagline": "first-year CS student · OSS (Sugar Labs, Apache IoTDB) · Python, TS & LLMs",
+  "languages_top": 5,
+  "exclude_languages": [
+    "Dart",
+    "Kotlin",
+    "Swift",
+    "Objective-C",
+    "PLpgSQL",
+    "Ruby",
+    "Shell"
+  ]
 }
